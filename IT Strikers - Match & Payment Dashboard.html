@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IT Strikers – Match &amp; Payment Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#EDF4FB;--surface:#FFFFFF;--ink:#0B1B2E;--muted:#4F6279;--line:#D0E1F0;--brand:#1565C8;--brand-ink:#FFFFFF;--accent:#8EC8EC;--ok:#16794F;--okbg:#E3F5EC;--warn:#7A4A00;--warnbg:#FFF2D6;--bad:#B3261E;--badbg:#FCE6E4;--blue:#DCEEFB;--amberbg:#E2EBF4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08141F;--surface:#10243A;--ink:#EAF4FF;--muted:#9DB6CF;--line:#1F3A57;--brand:#5BA8F5;--brand-ink:#06121F;--accent:#8EC8EC;--ok:#6EDBA7;--okbg:#12362A;--warn:#FFC24D;--warnbg:#3A2C0C;--bad:#FF9E97;--badbg:#401B1A;--blue:#17304D;--amberbg:#1B2F45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08141F;--surface:#10243A;--ink:#EAF4FF;--muted:#9DB6CF;--line:#1F3A57;--brand:#5BA8F5;--brand-ink:#06121F;--accent:#8EC8EC;--ok:#6EDBA7;--okbg:#12362A;--warn:#FFC24D;--warnbg:#3A2C0C;--bad:#FF9E97;--badbg:#401B1A;--blue:#17304D;--amberbg:#1B2F45;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+header{background:radial-gradient(circle at 85% 0,#4BA0F0 0,transparent 55%),linear-gradient(135deg,#1565C8,#0B3D80);color:#fff;text-align:center;padding:22px 16px 20px;border-bottom:6px solid #0B1118}
+h1{margin:0;font-size:clamp(1.8rem,8vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+header p{margin:4px 0 16px;color:#BDE3F8;font-size:1.05rem}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+nav button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:0 16px;min-height:44px;font:inherit;cursor:pointer}
+nav button[aria-current="page"]{background:#fff;color:#0B3D80;font-weight:600}
+main{max-width:640px;margin:0 auto;padding:16px 16px 8px}
+footer{text-align:center;color:var(--muted);padding:24px 16px 32px}
+.card{background:var(--surface);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(20,24,58,.08)}
+.match{border-left:6px solid var(--accent);cursor:pointer;display:block;width:100%;text-align:left;font:inherit;color:inherit;border-top:0;border-right:0;border-bottom:0}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+h2{margin:0;font-size:1.35rem;color:var(--brand)}
+h3{margin:0 0 12px;font-size:1.15rem;color:var(--brand)}
+.badge{background:var(--blue);color:var(--brand);border-radius:999px;padding:4px 14px;font-weight:600;white-space:nowrap}
+.sub{color:var(--muted);margin:4px 0 8px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.95rem}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.btn{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:0;background:var(--brand);color:var(--brand-ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.full{width:100%;margin-top:16px}
+.btn.wa{background:#1F8A4C;color:#fff}
+.btn.del{background:var(--badbg);color:var(--bad)}
+.link{background:none;border:0;color:var(--brand);font:inherit;cursor:pointer;padding:8px 0;min-height:44px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{border-radius:12px;padding:12px;text-align:center}
+.stat span{font-size:.85rem;color:var(--muted)}.stat b{display:block;font-size:1.5rem}
+.s1{background:var(--okbg);color:var(--ok)}.s2{background:var(--okbg)}.s3{background:var(--amberbg);color:var(--ink)}.s4{background:var(--blue)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 16px;margin-bottom:16px;text-align:center}
+.note button{color:inherit;text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+.qr{text-align:center}.qr div{display:inline-block;background:#fff;padding:10px;border-radius:10px;margin:8px 0}
+.add{display:flex;gap:8px;margin-bottom:12px}.add input:last-of-type:not(:first-of-type){max-width:130px}
+.p{display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 10px 8px 14px;margin-bottom:8px}
+.p.paid{background:var(--okbg);color:var(--ok)}.p.unpaid{background:var(--badbg);color:var(--bad)}
+.p .n{flex:1;font-weight:600}
+.pill{border:0;border-radius:999px;padding:0 14px;min-height:36px;font:inherit;cursor:pointer;background:rgba(255,255,255,.55);color:inherit}
+.stat small{display:block;font-size:.75rem;color:var(--muted)}
+.pill.opp{background:var(--okbg);color:var(--ok)}.pill.opp.off{background:var(--badbg);color:var(--bad)}
+.x{background:none;border:0;color:var(--muted);font-size:1.2rem;cursor:pointer;min-width:36px;min-height:36px}
+.e{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:8px 10px 8px 14px;margin-bottom:8px}
+.e b{color:var(--warn);margin-right:4px}
+.total{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;text-align:right;font-weight:800;color:var(--warn);font-size:1.15rem}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+.wa-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:12px;padding:12px;font:inherit;font-size:.92rem;margin:0 0 4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏏 IT Strikers 🏏</h1>
+  <p>Match &amp; Payment Dashboard</p>
+  <nav aria-label="Sections" id="nav"></nav>
+</header>
+<main id="app"></main>
+<footer>🏏 IT Strikers — Play Hard, Pay Fair!</footer>
+<script>
+(function(){
+var KEY='itstrikers-dashboard-v1';
+var names=['Annirudha Parsatwar','Anup Harde','Mahesh','Lalit','Ankush','Swapnil Tikekar','Anup Nanhekar','Kaustubh','Kunal','Chetan','Vinay'];
+var st={upi:'',matches:[{id:1,name:'ITS vs Collector 11',date:'2026-12-05',venue:'Jaytala',fee:355,
+ players:names.map(function(n,i){return{id:i+1,name:n,paid:n!=='Vinay'}}),
+ exp:[{id:1,desc:'Ground Fee',amt:6000},{id:2,desc:'Umpires Fees',amt:1500},{id:3,desc:'Balls',amt:900}]}]};
+try{var s=localStorage.getItem(KEY);if(s){var p=JSON.parse(s);if(p&&Array.isArray(p.matches))st=p;}}catch(e){}
+var view='list',cur=null,confirmDel=false,focusId=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}syncShares();}
+function h(tag,a){var e=document.createElement(tag);a=a||{};for(var k in a){var v=a[k];if(k==='on'){for(var ev in v)e.addEventListener(ev,v[ev]);}else if(k==='class')e.className=v;else e.setAttribute(k,v);}
+ for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;if(Array.isArray(c)){c.forEach(function(x){e.appendChild(typeof x==='object'?x:document.createTextNode(x));});}else e.appendChild(typeof c==='object'?c:document.createTextNode(c));}return e;}
+function money(n){return(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2});}
+function fdate(d){var t=new Date(d+'T00:00:00');return isNaN(t)?d:t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function calc(m){var paid=m.players.filter(function(p){return p.paid;}).length,exp=m.exp.reduce(function(a,x){return a+x.amt;},0),opp=exp/2,fee=m.players.length?Math.ceil(opp/m.players.length):0,pc=paid*fee,op=m.oppPaid!==false,col=pc+(op?opp:0);return{paid:paid,unpaid:m.players.length-paid,fee:fee,pc:pc,opp:opp,op:op,col:col,exp:exp,bal:col-exp};}
+var BASE='https://claude.ai/artifact/R123RYmHYQXgcUYEZEycaC';
+function enc(m){var o={n:m.name,d:m.date,v:m.venue,o:m.oppPaid!==false?1:0,u:st.upi,p:m.players.map(function(p){return[p.name,p.paid?1:0];}),e:m.exp.map(function(x){return[x.desc,x.amt];})};var b=new TextEncoder().encode(JSON.stringify(o)),s='';b.forEach(function(x){s+=(x<16?'0':'')+x.toString(16);});return s;}
+function dec(s){try{var b=new Uint8Array(s.length/2);for(var i=0;i<b.length;i++)b[i]=parseInt(s.substr(i*2,2),16);var o=JSON.parse(new TextDecoder().decode(b));return{name:o.n,date:o.d,venue:o.v,oppPaid:!!o.o,upi:o.u,players:o.p.map(function(x,i){return{id:i,name:x[0],paid:!!x[1]};}),exp:o.e.map(function(x,i){return{id:i,desc:x[0],amt:x[1]};})};}catch(e){return null;}}
+function shareLink(m){return DBH&&m.sid?BASE+'#s-'+m.sid:BASE+'#m-'+enc(m);}
+function shared(m){var a=document.getElementById('app'),c=calc(m);
+ a.appendChild(h('div',{class:'card'},h('div',{class:'row'},h('h2',{},m.name),h('span',{class:'badge'},money(c.fee)+'/player')),h('p',{class:'sub'},'📅 '+fdate(m.date)+(m.venue?' • 📍 '+m.venue:'')),
+  h('div',{class:'stats'},h('div',{class:'stat s1'},h('span',{},'Contribution'),h('b',{},money(c.fee))),h('div',{class:'stat s2'},h('span',{},'Collected'),h('b',{class:'good'},money(c.col))),h('div',{class:'stat s3'},h('span',{},'Expenses'),h('b',{},money(c.exp))),h('div',{class:'stat s4'},h('span',{},'Balance'),h('b',{class:c.bal<0?'badc':'good'},money(c.bal))))));
+ if(m.upi&&c.fee>0){var box=h('div');a.appendChild(h('div',{class:'card qr'},h('h3',{},'Scan to pay '+money(c.fee)),box,h('p',{class:'sub'},m.upi)));try{new QRCode(box,{text:'upi://pay?pa='+encodeURIComponent(m.upi)+'&pn='+encodeURIComponent('IT Strikers')+'&am='+c.fee+'&cu=INR',width:168,height:168});}catch(e){box.textContent='Pay to '+m.upi;}}
+ a.appendChild(h('div',{class:'card'},h('h3',{},'🤝 Opponent team contribution'),h('div',{class:'p '+(c.op?'paid':'unpaid')},h('span',{'aria-hidden':'true'},c.op?'✅':'❌'),h('span',{class:'n'},money(c.opp)),h('span',{},c.op?'Paid ✓':'Pending'))));
+ var pc=h('div',{class:'card'},h('h3',{},'👥 Players ('+m.players.length+')'));
+ m.players.forEach(function(p){pc.appendChild(h('div',{class:'p '+(p.paid?'paid':'unpaid')},h('span',{'aria-hidden':'true'},p.paid?'✅':'❌'),h('span',{class:'n'},p.name),h('span',{},p.paid?'Paid ✓':'Unpaid')));});a.appendChild(pc);
+ var ec=h('div',{class:'card'},h('h3',{},'🧾 Expenditure'));m.exp.forEach(function(x){ec.appendChild(h('div',{class:'e'},h('span',{},x.desc),h('b',{},money(x.amt))));});ec.appendChild(h('div',{class:'total'},'Total: '+money(c.exp)));a.appendChild(ec);
+ a.appendChild(h('button',{type:'button',class:'link',on:{click:function(){location.hash='';}}},'Open dashboard'));}
+window.addEventListener('hashchange',function(){render();});
+var DBH=null,lastSent={},syncT=null,syncing=false,again=false;
+var dbP=(window.claude&&window.claude.use)?window.claude.use('db').catch(function(){return null;}):Promise.resolve(null);
+dbP.then(function(d){DBH=d;if(d){syncShares();if(view==='detail'&&!location.hash)render();}});
+function newSid(){var al='abcdefghjkmnpqrstuvwxyz23456789',s='';do{s='';for(var i=0;i<6;i++)s+=al.charAt(Math.floor(Math.random()*al.length));}while(st.matches.some(function(m){return m.sid===s;}));return s;}
+function snap(m){return{n:m.name,d:m.date,v:m.venue||'',o:m.oppPaid!==false?1:0,u:st.upi||'',p:m.players.map(function(p){return[p.name,p.paid?1:0];}),e:m.exp.map(function(x){return[x.desc,x.amt];})};}
+function fromSnap(o){return{name:o.n,date:o.d,venue:o.v,oppPaid:!!o.o,upi:o.u,players:o.p.map(function(x,i){return{id:i,name:x[0],paid:!!x[1]};}),exp:o.e.map(function(x,i){return{id:i,desc:x[0],amt:x[1]};})};}
+function syncShares(){clearTimeout(syncT);syncT=setTimeout(runSync,700);}
+function runSync(){if(!DBH)return;if(syncing){again=true;return;}syncing=true;
+ var ms=st.matches.filter(function(m){return m.sid;}),i=0;
+ (function next(){if(i>=ms.length){syncing=false;if(again){again=false;syncShares();}return;}var m=ms[i++],js=JSON.stringify(snap(m));
+  if(lastSent[m.sid]===js){next();return;}
+  DBH.doc('shares/'+m.sid).set({j:js}).then(function(){lastSent[m.sid]=js;next();},function(){next();});})();}
+function loadShared(sid){var a=document.getElementById('app'),msg=h('p',{class:'empty',role:'status'},'Loading match…');a.appendChild(msg);
+ dbP.then(function(d){if(location.hash!=='#s-'+sid)return;if(!d){msg.textContent='Can’t load this match. Sign in to Claude and open the link again.';return;}
+  d.doc('shares/'+sid).get().then(function(s){if(location.hash!=='#s-'+sid)return;a.textContent='';if(s.exists)shared(fromSnap(JSON.parse(s.data().j)));else a.appendChild(h('p',{class:'empty'},'This match link is not available.'));},function(){msg.textContent='Can’t load this match right now. Try again in a moment.';});});}
+function waText(m){var c=calc(m),unp=m.players.filter(function(p){return !p.paid;}).map(function(p){return p.name;});
+ var t=['Match: '+m.name,'Date: '+fdate(m.date),m.venue?'Venue: '+m.venue:null,'Contribution: '+money(c.fee)+' per player','Opponent share: '+money(c.opp)+(c.op?' (paid)':' (pending)'),'Paid: '+c.paid+'/'+m.players.length,unp.length?'Pending: '+unp.join(', '):null,st.upi?'UPI: '+st.upi:null].filter(Boolean).join('\n');
+ return t+(st.upi?' @':'\n')+shareLink(m);}
+function sharePage(){var a=document.getElementById('app');
+ st.matches.forEach(function(m){if(!m.sid)m.sid=newSid();});save();
+ a.appendChild(h('div',{class:'card'},h('h3',{},'📤 Share on WhatsApp'),h('p',{class:'sub'},'Pick a match, check the message and share it. Players who open the link see that match’s details.')));
+ if(!st.matches.length){a.appendChild(h('p',{class:'empty'},'No matches yet. Create one in New Match.'));return;}
+ st.matches.forEach(function(m){var t=waText(m);
+  a.appendChild(h('div',{class:'card'},h('h2',{},m.name),h('p',{class:'sub'},'📅 '+fdate(m.date)+(m.venue?' • 📍 '+m.venue:'')),
+   h('pre',{class:'wa-pre'},t),
+   h('a',{class:'btn wa full',href:'https://wa.me/?text='+encodeURIComponent(t),target:'_blank',rel:'noopener'},'Share on WhatsApp')));});}
+function go(v,id){view=v;cur=id||null;confirmDel=false;render();window.scrollTo(0,0);}
+
+function nav(){var n=document.getElementById('nav');n.textContent='';
+ [['list','🗂 Matches'],['new','➕ New Match'],['qr','⚙ Payment QR'],['share','📤 Share on WhatsApp']].forEach(function(t){
+  var b=h('button',{type:'button',on:{click:function(){go(t[0]);}}},t[1]);
+  if(view===t[0]||(view==='detail'&&t[0]==='list'))b.setAttribute('aria-current','page');n.appendChild(b);});}
+
+function list(){var a=document.getElementById('app');
+ if(!st.matches.length)a.appendChild(h('p',{class:'empty'},'No matches yet. Use New Match to add one.'));
+ st.matches.forEach(function(m){var c=calc(m);
+  a.appendChild(h('button',{type:'button',class:'card match',on:{click:function(){go('detail',m.id);}}},
+   h('div',{class:'row'},h('h2',{},m.name),h('span',{class:'badge'},'₹'+c.fee+'/player')),
+   h('p',{class:'sub'},'📅 '+fdate(m.date)+(m.venue?' • 📍 '+m.venue:'')),
+   h('div',{class:'facts'},h('span',{},'👥 '+m.players.length+' players'),h('span',{class:'good'},'✅ '+c.paid+' paid'),h('span',{class:'badc'},'❌ '+c.unpaid+' unpaid'),h('span',{},'💰 '+money(c.col)+' collected'),h('span',{},'📊 '+money(c.exp)+' spent'))));});}
+
+function newMatch(){var a=document.getElementById('app');
+ var n=h('input',{id:'mn',placeholder:'e.g. Weekend Match #5'}),d=h('input',{id:'md',type:'date'}),v=h('input',{id:'mv',placeholder:'e.g. Civil Lines Ground'}),f=h('input',{id:'mf',type:'number',min:'0',inputmode:'numeric',placeholder:'e.g. 200'});
+ var err=h('p',{class:'badc',role:'alert'});
+ a.appendChild(h('div',{class:'card'},h('h3',{},'Create New Match'),
+  h('label',{for:'mn'},'Match Name'),n,h('label',{for:'md'},'Match Date'),d,h('label',{for:'mv'},'Venue'),v,h('p',{class:'sub'},'Contribution per player is calculated automatically: half of total expenses ÷ number of players.'),err,
+  h('button',{type:'button',class:'btn full',on:{click:function(){
+   if(!n.value.trim()||!d.value){err.textContent='Enter a match name and date.';return;}
+   var id=Date.now();st.matches.unshift({id:id,name:n.value.trim(),date:d.value,venue:v.value.trim(),players:[],exp:[]});save();go('detail',id);}}},'Create Match')));}
+
+function qrPage(){var a=document.getElementById('app'),u=h('input',{id:'upi',placeholder:'e.g. captain@upi',value:st.upi,autocomplete:'off'}),msg=h('p',{class:'good',role:'status'});
+ a.appendChild(h('div',{class:'card'},h('h3',{},'Payment QR Setup'),h('p',{class:'sub'},'Enter your UPI ID. Players will see a QR code they can scan to pay the match contribution.'),
+  h('label',{for:'upi'},'UPI ID'),u,msg,h('button',{type:'button',class:'btn full',on:{click:function(){st.upi=u.value.trim();save();msg.textContent=st.upi?'UPI ID saved.':'UPI ID cleared.';}}},'Save UPI ID')));}
+
+function detail(){var a=document.getElementById('app'),m=st.matches.filter(function(x){return x.id===cur;})[0];if(!m){go('list');return;}
+ var c=calc(m);
+ a.appendChild(h('button',{type:'button',class:'link',on:{click:function(){go('list');}}},'← Back to Matches'));
+ var unp=m.players.filter(function(p){return!p.paid;}).map(function(p){return p.name;});
+ var txt='🏏 IT Strikers – '+m.name+'\n📅 '+fdate(m.date)+(m.venue?' • 📍 '+m.venue:'')+'\nContribution: ₹'+c.fee+' per player\nOpponent share: '+money(c.opp)+(c.op?' (paid)':' (pending)')+'\nPaid: '+c.paid+'/'+m.players.length+(unp.length?'\nPending: '+unp.join(', '):'')+(st.upi?'\nUPI: '+st.upi:'');
+ if(!m.sid){m.sid=newSid();save();}
+ txt=['Match: '+m.name,'Date: '+fdate(m.date),m.venue?'Venue: '+m.venue:null,'Contribution: '+money(c.fee)+' per player','Opponent share: '+money(c.opp)+(c.op?' (paid)':' (pending)'),'Paid: '+c.paid+'/'+m.players.length,unp.length?'Pending: '+unp.join(', '):null,st.upi?'UPI: '+st.upi:null].filter(Boolean).join('\n');
+ var del=h('button',{type:'button',class:'btn del','aria-label':confirmDel?'Confirm delete match':'Delete match',on:{click:function(){if(!confirmDel){confirmDel=true;render();return;}st.matches=st.matches.filter(function(x){return x.id!==m.id;});save();go('list');}}},confirmDel?'Tap again to delete':'🗑');
+ a.appendChild(h('div',{class:'card'},
+  h('div',{class:'row'},h('h2',{},m.name),h('div',{class:'row'},h('a',{class:'btn wa',href:'https://wa.me/?text='+encodeURIComponent(txt+(st.upi?' @':'\n')+shareLink(m)),target:'_blank',rel:'noopener'},'Share on WhatsApp'),del)),
+  h('p',{class:'sub'},'📅 '+fdate(m.date)+(m.venue?' • 📍 '+m.venue:'')),
+  h('div',{class:'stats'},h('div',{class:'stat s1'},h('span',{},'Contribution'),h('b',{},money(c.fee)),h('small',{},'Half of expenses ÷ '+m.players.length+' players')),h('div',{class:'stat s2'},h('span',{},'Collected'),h('b',{class:'good'},money(c.col)),h('small',{},'Players '+money(c.pc)+' + Opponent '+money(c.op?c.opp:0))),
+   h('div',{class:'stat s3'},h('span',{},'Expenses'),h('b',{},money(c.exp))),h('div',{class:'stat s4'},h('span',{},'Balance'),h('b',{class:c.bal<0?'badc':'good'},money(c.bal))))));
+ if(!st.upi){a.appendChild(h('div',{class:'note'},'⚠ Set your UPI ID in ',h('button',{type:'button',on:{click:function(){go('qr');}}},'Payment QR Settings'),' to show QR code here.'));}
+ else{var box=h('div'),q=h('div',{class:'card qr'},h('h3',{},c.fee?'Scan to pay '+money(c.fee):'Scan to pay'),box,h('p',{class:'sub'},st.upi));a.appendChild(q);
+  try{new QRCode(box,{text:'upi://pay?pa='+encodeURIComponent(st.upi)+'&pn='+encodeURIComponent('IT Strikers')+(c.fee?'&am='+c.fee:'')+'&cu=INR',width:168,height:168});}catch(e){box.textContent='QR unavailable. Pay to '+st.upi;}}
+
+ a.appendChild(h('div',{class:'card'},h('div',{class:'row'},h('div',{},h('h3',{},'🤝 Opponent team contribution'),h('p',{class:'sub'},'Half of total expenses: '+money(c.opp))),h('button',{type:'button',class:'pill opp '+(c.op?'on':'off'),'aria-pressed':String(c.op),on:{click:function(){m.oppPaid=!c.op;save();render();}}},c.op?'Paid ✓':'Mark Paid'))));
+ var pn=h('input',{id:'pn',placeholder:'Player name','aria-label':'Player name'});
+ function addP(){var v=pn.value.trim();if(!v)return;m.players.push({id:Date.now(),name:v,paid:false});save();focusId='pn';render();}
+ pn.addEventListener('keydown',function(e){if(e.key==='Enter')addP();});
+ var pc=h('div',{class:'card'},h('h3',{},'👥 Players ('+m.players.length+')'),h('div',{class:'add'},pn,h('button',{type:'button',class:'btn',on:{click:addP}},'Add')));
+ m.players.forEach(function(p){pc.appendChild(h('div',{class:'p '+(p.paid?'paid':'unpaid')},h('span',{'aria-hidden':'true'},p.paid?'✅':'❌'),h('span',{class:'n'},p.name),
+  h('button',{type:'button',class:'pill','aria-label':(p.paid?'Mark unpaid: ':'Mark paid: ')+p.name,on:{click:function(){p.paid=!p.paid;save();render();}}},p.paid?'Paid ✓':'Mark Paid'),
+  h('button',{type:'button',class:'x','aria-label':'Remove '+p.name,on:{click:function(){m.players=m.players.filter(function(x){return x.id!==p.id;});save();render();}}},'✕')));});
+ a.appendChild(pc);
+
+ var ed=h('input',{id:'ed',placeholder:'Description','aria-label':'Expense description'}),ea=h('input',{id:'ea',type:'number',min:'0',inputmode:'numeric',placeholder:'₹ Amount','aria-label':'Expense amount'});
+ function addE(){var v=ed.value.trim(),n=Number(ea.value);if(!v||!(n>0))return;m.exp.push({id:Date.now(),desc:v,amt:n});save();focusId='ed';render();}
+ ea.addEventListener('keydown',function(e){if(e.key==='Enter')addE();});
+ var ec=h('div',{class:'card'},h('h3',{},'🧾 Expenditure'),h('div',{class:'add'},ed,ea,h('button',{type:'button',class:'btn',on:{click:addE}},'Add')));
+ m.exp.forEach(function(x){ec.appendChild(h('div',{class:'e'},h('span',{},x.desc),h('span',{},h('b',{},money(x.amt)),h('button',{type:'button',class:'x','aria-label':'Remove '+x.desc,on:{click:function(){m.exp=m.exp.filter(function(y){return y.id!==x.id;});save();render();}}},'✕'))));});
+ ec.appendChild(h('div',{class:'total'},'Total: '+money(c.exp)));a.appendChild(ec);}
+
+function render(){document.getElementById('app').textContent='';var hs=/^#s-([a-z0-9]+)$/.exec(location.hash);if(hs){document.getElementById('nav').textContent='';loadShared(hs[1]);return;}var hm=/^#m-([0-9a-f]+)$/.exec(location.hash),sm=hm&&dec(hm[1]);if(sm){document.getElementById('nav').textContent='';shared(sm);return;}nav();
+ if(view==='list')list();else if(view==='new')newMatch();else if(view==='qr')qrPage();else if(view==='share')sharePage();else detail();
+ if(focusId){var f=document.getElementById(focusId);if(f)f.focus();focusId=null;}}
+render();
+})();
+</script>
+</body>
+</html>
