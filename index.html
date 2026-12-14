@@ -178,7 +178,7 @@ nav button[aria-current="page"]{background:#fff}
 var st={upi:'',matches:[]},view='list',cur=null,confirmDel=false,focusId=null,DB=true,loaded=false,failed=false,canWrite=true,timer=null;
 /* ====== SETUP: paste your Firebase Realtime Database URL between the quotes ======
    Example: https://it-strikers-default-rtdb.firebaseio.com   (no trailing slash needed) */
-var FIREBASE_URL='';
+var FIREBASE_URL='https://match-payment-dashboard-default-rtdb.firebaseio.com/';
 var BASE='https://shubhamraut123.github.io/Team-Match-Payment-Dashboard/';
 var pending=0;
 function fb(path){return FIREBASE_URL.replace(/\/$/,'')+'/strikers/'+path+'.json';}
